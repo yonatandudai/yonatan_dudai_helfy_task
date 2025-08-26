@@ -1,0 +1,203 @@
+/* General layout */
+.app-container {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 1rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Task Filter */
+.task-filter {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    justify-content: center;
+}
+
+.task-filter button {
+    padding: 0.5rem 1.2rem;
+    border: none;
+    border-radius: 20px;
+    background: #eee;
+    color: #333;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.task-filter button.active,
+.task-filter button:hover {
+    background: #0078d4;
+    color: #fff;
+}
+
+/* Task Form */
+.task-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-bottom: 2rem;
+}
+
+.task-form input,
+.task-form textarea,
+.task-form select {
+    padding: 0.5rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+.task-form button {
+    align-self: flex-start;
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+    border: none;
+    background: #0078d4;
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.task-form button:hover {
+    background: #005fa3;
+}
+
+/* Task List Carousel */
+.carousel {
+    display: flex;
+    overflow-x: auto;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    scroll-behavior: smooth;
+}
+
+/* Carousel component styles */
+.carousel-container {
+    overflow: hidden;
+    width: 270px; /* Should match slideWidth in Carousel.jsx */
+    margin: 0 auto;
+    position: relative;
+}
+.carousel-track {
+    display: flex;
+    transition: transform 0.4s cubic-bezier(.77,0,.18,1);
+    will-change: transform;
+}
+.carousel-container button {
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+    border: none;
+    background: #0078d4;
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin: 0 0.5rem;
+}
+.carousel-container button:hover {
+    background: #005fa3;
+}
+.carousel-track > .task-item:last-child {
+    margin-right: 0;
+}
+
+.empty {
+    text-align: center;
+    color: #888;
+    padding: 2rem 0;
+}
+
+/* Task Item */
+.task-item {
+    min-width: 270px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    padding: 1rem;
+    margin-right: 1rem;
+    position: relative;
+    transition: box-shadow 0.2s, transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.task-item:hover {
+    box-shadow: 0 4px 16px rgba(0,120,212,0.12);
+    transform: translateY(-2px) scale(1.02);
+}
+
+.task-item.completed {
+    opacity: 0.6;
+    text-decoration: line-through;
+}
+
+.priority-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.priority-badge[style*="green"] { background: #27ae60; }
+.priority-badge[style*="orange"] { background: #f39c12; }
+.priority-badge[style*="red"] { background: #e74c3c; }
+
+.task-item .actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.task-item .actions button {
+    padding: 0.3rem 0.8rem;
+    border-radius: 12px;
+    border: none;
+    background: #eee;
+    color: #333;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.task-item .actions button:hover {
+    background: #0078d4;
+    color: #fff;
+}
+
+/* Error and Loading */
+.error {
+    color: #e74c3c;
+    text-align: center;
+    margin: 1rem 0;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .app-container {
+        max-width: 98vw;
+        padding: 0.5rem;
+    }
+    .carousel {
+        gap: 0.5rem;
+    }
+    .task-item {
+        min-width: 90vw;
+    }
+    .carousel-container {
+        width: 95vw;
+    }
+    .carousel-track {
+        gap: 0.5rem;
+    }
+}
